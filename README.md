@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InterviewAI — AI Mock Interview SaaS
+
+Production-ready AI mock interview platform built with Next.js, Convex, Clerk, n8n, and streaming avatars.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 15+ App Router, React 19, TypeScript, Tailwind CSS v4 |
+| UI | shadcn/ui, Framer Motion, Lucide Icons |
+| Auth | Clerk (Google, GitHub, Email) |
+| Database | Convex |
+| Automation | Self-hosted n8n |
+| AI | OpenAI / Anthropic / Google (configurable) |
+| Avatar | AKOOL Streaming Avatar |
+| Security | ArcJet |
+| Payments | Stripe |
+| Deployment | Vercel + Convex + Hostinger VPS |
+
+## Project Structure
+
+```
+src/
+├── app/              # Next.js App Router pages
+├── components/       # React components
+│   ├── ui/           # shadcn/ui primitives
+│   ├── providers/    # Context providers
+│   └── shared/       # Reusable UI components
+├── hooks/            # Custom React hooks
+├── lib/              # Core libraries & config
+├── services/         # External service integrations
+├── actions/          # Server actions
+├── types/            # TypeScript types
+├── utils/            # Utility functions
+└── proxy.ts          # Next.js proxy (route protection in Phase 2)
+
+convex/
+├── schema.ts         # Database schema
+└── *.ts              # Convex functions
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20.9+
+- npm
+- Convex account (free tier works)
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in the required values. Convex URLs are auto-populated when you run `convex dev`.
+
+### 3. Start development servers
+
+**Terminal 1 — Next.js:**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Terminal 2 — Convex:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run convex:dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Build Phases
 
-To learn more about Next.js, take a look at the following resources:
+| Phase | Status | Description |
+|-------|--------|-------------|
+| 1 | ✅ Complete | Project setup, schema, providers, UI foundation |
+| 2 | Pending | Clerk authentication |
+| 3 | Pending | Dashboard |
+| 4 | Pending | Resume upload |
+| 5 | Pending | n8n workflows |
+| 6 | Pending | AKOOL streaming avatar |
+| 7 | Pending | Speech recognition |
+| 8 | Pending | AI feedback |
+| 9 | Pending | Stripe payments |
+| 10 | Pending | Deployment guides |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## n8n (Docker)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+docker compose up -d
+```
 
-## Deploy on Vercel
+Access n8n at [http://localhost:5678](http://localhost:5678).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Default credentials (change in production):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- User: `admin`
+- Password: `changeme`
+
+## AI Provider Configuration
+
+Set `AI_PROVIDER` in `.env.local`:
+
+```env
+AI_PROVIDER=openai    # openai | anthropic | google
+OPENAI_API_KEY=sk-...
+```
+
+## Deployment
+
+### Vercel (Frontend)
+
+1. Push to GitHub
+2. Import project in Vercel
+3. Add environment variables from `.env.example`
+4. Deploy
+
+### Convex (Backend)
+
+```bash
+npm run convex:deploy
+```
+
+### n8n (Hostinger VPS)
+
+1. SSH into VPS
+2. Install Docker
+3. Clone repo and run `docker compose up -d`
+4. Configure reverse proxy (nginx) with SSL
+
+## License
+
+Private — All rights reserved.
