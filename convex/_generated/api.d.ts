@@ -8,7 +8,12 @@
  * @module
  */
 
+import type * as dashboard from "../dashboard.js";
+import type * as feedback from "../feedback.js";
 import type * as health from "../health.js";
+import type * as interviews from "../interviews.js";
+import type * as lib_auth from "../lib/auth.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +22,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  dashboard: typeof dashboard;
+  feedback: typeof feedback;
   health: typeof health;
+  interviews: typeof interviews;
+  "lib/auth": typeof lib_auth;
+  users: typeof users;
 }>;
 
 /**

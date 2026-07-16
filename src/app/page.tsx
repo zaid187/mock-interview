@@ -1,5 +1,5 @@
-import { SetupHero } from "@/components/setup/setup-hero";
+import { LandingHero } from "@/components/landing/landing-hero";
 
 export default function HomePage() {
-  return <SetupHero />;
+  return <LandingHero />;
 }

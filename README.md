@@ -77,12 +77,34 @@ npm run convex:dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Clerk Setup (Phase 2)
+
+1. Create a free app at [clerk.com](https://clerk.com)
+2. Enable **Google**, **GitHub**, and **Email** sign-in methods in the Clerk Dashboard
+3. Activate the **Convex** integration in Clerk Dashboard → Integrations
+4. Copy your **Frontend API URL** → set as `CLERK_JWT_ISSUER_DOMAIN` in `.env.local` and Convex Dashboard
+5. Copy **Publishable Key** and **Secret Key** to `.env.local`
+6. Set redirect URLs in Clerk Dashboard:
+   - Sign-in URL: `/sign-in`
+   - Sign-up URL: `/sign-up`
+   - After sign-in: `/dashboard`
+   - After sign-up: `/dashboard`
+
+### Webhook (optional, recommended for production)
+
+1. In Clerk Dashboard → Webhooks, add endpoint: `https://your-domain.com/api/webhooks/clerk`
+2. Subscribe to: `user.created`, `user.updated`, `user.deleted`
+3. Copy **Signing Secret** → `CLERK_WEBHOOK_SIGNING_SECRET`
+4. Generate a random string for `CLERK_WEBHOOK_SYNC_SECRET` (used to secure Convex sync)
+
+User sync also runs automatically on dashboard sign-in via `syncCurrentUser` mutation.
+
 ## Build Phases
 
 | Phase | Status | Description |
 |-------|--------|-------------|
 | 1 | ✅ Complete | Project setup, schema, providers, UI foundation |
-| 2 | Pending | Clerk authentication |
+| 2 | ✅ Complete | Clerk authentication, Convex auth, user sync, protected routes |
 | 3 | Pending | Dashboard |
 | 4 | Pending | Resume upload |
 | 5 | Pending | n8n workflows |
